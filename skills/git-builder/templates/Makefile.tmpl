@@ -1,0 +1,21 @@
+# Cross-platform Python 3 detection (Windows py/python + macOS/Linux python3).
+# Swap this runner if the board script was translated to another language (e.g. NODE ?= node).
+ifndef PYTHON
+ifeq ($(OS),Windows_NT)
+PYTHON := $(if $(shell py -3 -c "print(1)" 2>NUL),py -3,python)
+else
+PYTHON := $(shell command -v python3 2>/dev/null || command -v python 2>/dev/null || echo python3)
+endif
+endif
+
+# Issues board & /questions deck (scripts/issues/board.py)
+# Override defaults: BOARD_HOST=0.0.0.0 BOARD_PORT=8080 NO_BROWSER=1 make board
+BOARD_HOST ?= 127.0.0.1
+BOARD_PORT ?= 7878
+
+.PHONY: board board-html
+board:
+	$(PYTHON) scripts/issues/board.py serve --host $(BOARD_HOST) --port $(BOARD_PORT)
+
+board-html:
+	$(PYTHON) scripts/issues/board.py html
