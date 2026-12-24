@@ -57,15 +57,11 @@ Copy `skills/git-builder/` into your agent's skills directory:
 
 ## 🧭 How It Works
 
-```mermaid
-flowchart LR
-    A["🔍 Phase 0<br/>Inspect Repo &<br/>Global Tools"] --> B["🔥 Phase 1<br/>Grilling Round<br/>Purpose · Cycle · ADRs"]
-    B --> C{"Existing<br/>Files?"}
-    C -- Yes --> D["📋 Phase 2<br/>Per-File Pitch &<br/>Approval"]
-    C -- No --> E["⚙️ Phase 3–5<br/>Bootstrap Tools,<br/>Rules & Custom Board"]
-    D --> E
-    E --> F["✅ Phase 6<br/>Verify & Run<br/>make board"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/workflow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/workflow-light.svg">
+  <img alt="git-builder workflow: Inspect → Grill User → Per-File Pitch → Scaffold → Verify" src="./docs/workflow-light.svg" width="100%">
+</picture>
 
 1. **Checks facts first** — detects git status, stack, existing files, global `issuectl`, and global `grilling` before asking a single question.
 2. **Grills you on the workflow** — asks your repo's purpose, ticket stages, visual board preferences, preferred script language, and ADR policy.
