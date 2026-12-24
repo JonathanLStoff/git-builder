@@ -5,8 +5,9 @@ description: >-
   /git-builder, or $git-builder). Scaffold a new repository or retrofit an
   existing repository with issuectl ticket tracking, grilled-ticket workflows,
   refusal hygiene, human-sourced ADRs, frontmatter guard hooks, Makefile board
-  targets, and a custom visual board + /questions answering app tailored to
-  the repository's development cycle.
+  targets, a custom visual board + /questions answering app, and a rel-*
+  GitHub Actions build & release pipeline tailored to the repository's
+  application type and development cycle.
 disable-model-invocation: true
 ---
 
@@ -19,7 +20,7 @@ Set up a new or already-initialized repository with a disciplined agent-and-huma
 Before asking the user anything, gather facts from the filesystem and shell:
 
 1. **Repo state**: Check `git rev-parse --is-inside-work-tree` and whether these files already exist:
-   `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `Makefile`, `issues/.schema.yaml`, `.issuectl/transitions.yaml`, `.agents/hooks.json`, `docs/adr/README.md`, `scripts/issues/`.
+   `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `Makefile`, `issues/.schema.yaml`, `.issuectl/transitions.yaml`, `.agents/hooks.json`, `docs/adr/README.md`, `scripts/issues/`, `.github/workflows/`.
 2. **Project stack**: Detect languages/build tools (`Cargo.toml`, `package.json`, `pyproject.toml`, `go.mod`, `CMakeLists.txt`, `*.ino`, etc.) to inform sensible defaults for workflow stages and the board script language.
 3. **Global tools**:
    - Check if `issuectl` is already installed globally (`issuectl --version`).
@@ -36,10 +37,11 @@ Always open with an interactive grilling round using [grilling-setup.md](./refer
 3. **Board script language**: Default to the lean Python 3.8+ stdlib template ([board_template.py](./templates/board_template.py)), or offer to translate the exact API + `/questions` contract into the repo's primary language (Node.js, Go, Rust, etc.).
 4. **ADR & comment policy**: Grill on `docs/adr/` + `No Comments in Code` (default: agent-organized `docs/adr/` where **every ADR decision is strictly human-sourced**—never AI-invented), in-ticket `## Decision`, or none.
 5. **Global vs. project-local `grilling`**: Report what Phase 0 found; if `grilling` is already global, ask whether to also install it project-local so collaborators get it automatically.
+6. **`rel-*` GitHub Actions release pipeline**: Ask what targets/artifacts should build and publish when pushing to a `rel-*` branch or tag (dependent on app type: CLI, desktop/mobile, web, library, firmware), GitHub-hosted vs. self-hosted runners, and publish destinations.
 
 ## Phase 2: Existing-Repo Per-File Pitch (Mandatory Confirmation Gate)
 
-If the target directory is already initialized and any target file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `Makefile`, `.agents/hooks.json`, `issues/.schema.yaml`, `.issuectl/transitions.yaml`) already exists:
+If the target directory is already initialized and any target file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `Makefile`, `.agents/hooks.json`, `issues/.schema.yaml`, `.issuectl/transitions.yaml`, `.github/workflows/release.yml`) already exists:
 
 1. Read each existing file first.
 2. For **each existing file**, pitch the exact proposed additions/changes (section names, targets, or hook entries) and ask for explicit approval **per file**.
@@ -84,12 +86,13 @@ Read [board-guide.md](./references/board-guide.md) before writing code.
    - **`/questions` (Question Answering Deck)**: Interactive queue of open tickets containing `❓` questions—shows Description + prior Answers alongside parsed `❓` / `➡️` ("Proposed:") cards, pre-fills `Q1:\n\nQ2:` reply template, posts via `issuectl note`, advances on `Ctrl+Enter`, and tracks answered open tickets in a sidebar.
 3. Support `serve` (live polling every ~2s, default `127.0.0.1:7878`, overridable via `BOARD_HOST`, `BOARD_PORT`, `NO_BROWSER=1`) and `html` (one-off static snapshot).
 4. Create or merge `Makefile` targets (`make board`, `make board-html`) from [Makefile.tmpl](./templates/Makefile.tmpl), adapting the runner variable to the chosen script language and preserving cross-platform Windows + macOS/Linux compatibility.
+5. **GitHub Actions `rel-*` build & release workflow** (unless skipped in Phase 1): Read [release-pipeline.md](./references/release-pipeline.md) and adapt [release.yml.tmpl](./templates/release.yml.tmpl) into `.github/workflows/release.yml` tailored to the repo's application type, target platforms, runner choice, and publish destinations (`main`/PR → fast CI; `rel-*` branch or tag → full build & release; `workflow_dispatch` → `all` or standalone stage).
 
 ## Phase 6: Verify & Hand Off
 
 Run lightweight checks (no new test suite unless asked):
 
 1. `issuectl doctor` (if `issuectl` is installed).
-2. Syntax-check the generated scripts (e.g. `python -m py_compile scripts/issues/board.py .agents/hooks/issuectl_guard.py`, or the equivalent compiler/checker for the chosen language).
+2. Syntax-check the generated scripts (e.g. `python -m py_compile scripts/issues/board.py .agents/hooks/issuectl_guard.py`, or the equivalent compiler/checker for the chosen language) and validate `.github/workflows/release.yml` YAML syntax if created.
 3. Smoke-test snapshot generation: `make board-html NO_BROWSER=1` (when `issuectl` is installed).
 4. Report every created/updated file and end with `make board` so the user can open the live board and `/questions` deck immediately.

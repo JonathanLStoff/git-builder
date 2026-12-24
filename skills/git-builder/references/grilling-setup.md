@@ -51,6 +51,15 @@ Based on `<detected stack>`, I recommend this workflow:
 - Option B: Same as A, but rely on the existing global `grilling` install instead of adding a project-local copy
 
 ➡️ Yes — use Option A (or Option B if this is a solo repo and global `grilling` is already installed).
+
+---
+
+❓ **Q6** - **GitHub Actions `rel-*` build & release pipeline**: Should we generate `.github/workflows/release.yml` tailored to `<detected app type>` where pushing to `main`/PR runs fast CI and pushing a `rel-*` branch or tag runs the full build & release pipeline (plus `workflow_dispatch` single-stage retries)?
+- Option A: GitHub-hosted runners (`ubuntu-latest`/`macos-latest`/`windows-latest`) → build `<detected app type>` artifacts → publish to GitHub Releases
+- Option B: Custom targets, self-hosted runners, or extra publish steps (npm / PyPI / Crates / App Store / Play Store / GitHub Pages — tell me which)
+- Option C: Skip GitHub Actions workflow
+
+➡️ Yes — use Option A tailored to `<detected app type>`.
 ```
 
 ---
@@ -60,12 +69,13 @@ Based on `<detected stack>`, I recommend this workflow:
 Skip this round on a brand-new empty repo. On an already-initialized repo, inspect every conflicting file first and pitch **exact changes per file**:
 
 ```markdown
-❓ **Q6** - **Existing files — approve changes per file**: These files already exist in the repo. Reply `all yes` or approve/reject by file letter:
+❓ **Q7** - **Existing files — approve changes per file**: These files already exist in the repo. Reply `all yes` or approve/reject by file letter:
 - **A. `AGENTS.md`**: Append `issuectl`, `Every Ticket Is Grilled`, `Decision & Refusal Hygiene`, `No Stubs / Strict Intention Gate`, `Non-Interactive Shell & Conservative Git`, and `<chosen ADR policy>` sections (keeping all existing project rules untouched)
 - **B. `CLAUDE.md` / `GEMINI.md`**: `<State whether creating new thin @AGENTS.md pointers or adding an @AGENTS.md link to existing files>`
 - **C. `Makefile`**: Add cross-platform `board` and `board-html` targets (plus help lines) at the bottom without changing existing targets
 - **D. `.agents/hooks.json`**: Merge the `issuectl-guard` `PreToolUse` entry alongside existing hooks
 - **E. `issues/.schema.yaml` & `.issuectl/transitions.yaml`**: `<Keep as-is OR list exact status/type additions>`
+- **F. `.github/workflows/release.yml`**: `<Create new rel-* workflow OR list exact additions to existing workflow>`
 
 ➡️ Yes — apply all pitched file updates above.
 ```

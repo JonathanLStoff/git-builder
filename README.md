@@ -84,6 +84,7 @@ flowchart LR
 | **🛡️ Refusal & Quality Hygiene** | Single-source `AGENTS.md` (with thin `CLAUDE.md` & `GEMINI.md` `@AGENTS.md` pointers) enforcing read-only refused code, chat-only refusals, no stubs/placeholders, strict intention gate before closing, non-interactive shell flags, and conservative git defaults. |
 | **📐 Human-Sourced ADRs** | Optional `docs/adr/NNNN-<slug>.md` + `No Comments in Code`: the agent organizes, numbers, and indexes ADRs, **strictly limited to decisions explicitly stated or approved by a human** — never AI-invented policies. |
 | **📊 Custom Board + `/questions`** | Generates a dev-cycle-tailored live board (`/`) and interactive question-answering deck (`/questions`) wired to cross-platform `make board` and `make board-html`. |
+| **🚀 `rel-*` CI & Release Pipeline** | Generates a tailored `.github/workflows/release.yml` matched to your app type (CLI, desktop/mobile, web, library, firmware): `main`/PR runs fast CI, pushing a `rel-*` branch or tag builds and publishes the release, and `workflow_dispatch` supports single-stage retries. |
 
 ---
 
@@ -134,7 +135,8 @@ git-builder/
         ├── references/
         │   ├── grilling-setup.md        # Interactive grilling rounds & per-file pitch
         │   ├── board-guide.md           # Board API, /questions contract, visual & language guide
-        │   └── issuectl-rules.md        # Schema & transition customization guide
+        │   ├── issuectl-rules.md        # Schema & transition customization guide
+        │   └── release-pipeline.md      # rel-* GitHub Actions tailoring by app type
         └── templates/
             ├── AGENTS.md.tmpl           # Modular agent instructions
             ├── CLAUDE.md.tmpl           # Thin @AGENTS.md pointer
@@ -143,6 +145,7 @@ git-builder/
             ├── board_template.py        # Lean Python stdlib backend + API skeleton
             ├── issuectl_guard.py        # PreToolUse hook blocking YAML frontmatter edits
             ├── hooks.json.tmpl          # Hook registration template
+            ├── release.yml.tmpl         # rel-* CI & Release GitHub Actions skeleton
             ├── adr_readme.md.tmpl       # Human-sourced ADR index template
             └── adr_entry.md.tmpl        # Individual ADR template
 ```
