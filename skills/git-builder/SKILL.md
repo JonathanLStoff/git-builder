@@ -1,12 +1,13 @@
 ---
 name: git-builder
 description: >-
-  Scaffold a new repository or retrofit an existing repository with issuectl
-  ticket tracking, grilled-ticket workflows, refusal hygiene, human-sourced
-  ADRs, frontmatter guard hooks, Makefile board targets, and a custom visual
-  board + /questions answering app tailored to the repository's development
-  cycle. Use when the user asks to initialize a repo format, set up issuectl
-  and board tooling, or apply git-builder to a project.
+  Manual only. Invoke ONLY when explicitly called by name (git-builder,
+  /git-builder, or $git-builder). Scaffold a new repository or retrofit an
+  existing repository with issuectl ticket tracking, grilled-ticket workflows,
+  refusal hygiene, human-sourced ADRs, frontmatter guard hooks, Makefile board
+  targets, and a custom visual board + /questions answering app tailored to
+  the repository's development cycle.
+disable-model-invocation: true
 ---
 
 # git-builder
